@@ -133,6 +133,11 @@ button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
 .questions li { padding: 8px 0 8px 26px; position: relative; }
 .questions li::before { content: 'Q'; position: absolute; left: 0; font-weight: 700; color: var(--water); }
 .source { font-size: 0.85rem; color: var(--muted); }
+.sources { font-size: 0.85rem; color: var(--muted); }
+.sources summary { min-height: 44px; padding: 10px 0; cursor: pointer; }
+.sources ul { margin: 0; padding-left: 18px; }
+.sources li + li { margin-top: 6px; }
+.sources a { color: var(--water-dark); }
 
 .plan li {
   display: flex;
@@ -141,7 +146,7 @@ button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
   border-bottom: 1px solid var(--line);
 }
 .plan label { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 60px; padding: 8px 0; cursor: pointer; }
-.plan input { width: 26px; height: 26px; accent-color: var(--water); }
+.plan input { width: 26px; height: 26px; margin: 0; accent-color: var(--water); }
 .plan span { flex: 1; min-width: 60%; }
 .plan em { margin-left: 38px; padding: 1px 8px; font-size: 0.8rem; font-style: normal; color: var(--miss); background: var(--miss-soft); border-radius: 6px; }
 .plan .done span { color: var(--muted); text-decoration: line-through; }

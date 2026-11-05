@@ -4,10 +4,12 @@ import {
   CHECKLIST,
   evaluate,
   householdLabel,
+  REVIEW_STATUS,
   type Choices,
   type Explanation,
   type Household,
 } from '../../shared/scenario.ts'
+import { SOURCES } from '../../shared/sources.ts'
 
 interface Props {
   household: Household
@@ -17,6 +19,7 @@ interface Props {
 }
 
 const labelOf = (id: string) => CHECKLIST.find((i) => i.id === id)?.label ?? id
+const material = REVIEW_STATUS === 'draft' ? '검수 전 초안' : '검수 자료'
 
 export function Result({ household, choices, onMakePlan, onRestart }: Props) {
   const { required, covered } = useMemo(() => evaluate(household, choices), [household, choices])
@@ -76,9 +79,20 @@ export function Result({ household, choices, onMakePlan, onRestart }: Props) {
 
       <p className="source">
         {status === 'loading' && '우리 집에 맞춘 설명을 만들고 있습니다.'}
-        {status === 'ai' && '검수 자료를 바탕으로 AI가 작성한 설명입니다.'}
-        {status === 'base' && '검수 자료의 기본 설명입니다.'}
+        {status === 'ai' && `${material}을 바탕으로 AI가 작성한 설명입니다.`}
+        {status === 'base' && `${material}의 기본 설명입니다.`}
       </p>
+
+      <details className="sources">
+        <summary>참고한 자료</summary>
+        <ul>
+          {SOURCES.map((s) => (
+            <li key={s.id}>
+              <a href={s.url} target="_blank" rel="noreferrer">{s.org}, {s.title}</a> (확인일 {s.checkedAt})
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <div className="actions">
         <button className="primary" onClick={onMakePlan}>우리 집 준비 목록 만들기</button>

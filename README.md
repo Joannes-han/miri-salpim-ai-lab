@@ -2,7 +2,7 @@
 
 강릉 가뭄 경험을 바탕으로, 가구 조건에 맞춰 급수 제한·단수 상황을 미리 연습하고 가족 준비 목록을 만드는 웹 서비스입니다. 강원 마이 AI 랩 프로젝트 팀 미리살핌의 개발물입니다.
 
-> 현재 시나리오 문구는 **전문가 검수 전 초안**입니다. 주민 테스트 전에 검수를 받고 출처와 확인일을 채워야 합니다.
+> 현재 시나리오 문구는 **전문가 검수 전 초안**입니다. 주민 테스트 전에 검수를 받아야 합니다. 항목별 근거와 확인일은 `shared/sources.ts`에 있습니다.
 
 ## 실행
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-`http://localhost:5173`에서 열립니다. AI 설명을 쓰려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 넣습니다. 키가 없으면 검수된 기본 설명으로 동작합니다.
+`http://localhost:5173`에서 열립니다. AI 설명을 쓰려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 넣습니다. 키가 없으면 기본 설명으로 동작합니다.
 
 ```bash
 npm test
@@ -26,6 +26,7 @@ npm start
 | 위치 | 내용 |
 | --- | --- |
 | `shared/scenario.ts` | 시나리오, 준비 항목, 판정 로직, 기본 설명. 문구 수정은 이 파일에서 합니다. |
+| `shared/sources.ts` | 준비 항목별 근거 자료와 확인일 |
 | `server/explain.ts` | AI 맞춤 설명 생성과 응답 검증 |
 | `server/limits.ts` | AI 호출량 제한 |
 | `src/screens/` | 화면 |

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { EVIDENCE, SOURCES } from './sources.ts'
 import {
   baseExplanation,
   CHECKLIST,
@@ -62,4 +63,14 @@ test('입력 검증은 없는 선택지와 누락을 거른다', () => {
   assert.ok(!isValidChoices({ notice: 'official' }))
   assert.ok(isValidHousehold(family))
   assert.ok(!isValidHousehold({ size: '9', mobilityHelp: true, hasCar: true }))
+})
+
+test('모든 준비 항목에 근거 기록이 있고 출처 id가 실제로 있다', () => {
+  const ids = new Set(SOURCES.map((s) => s.id))
+  for (const item of CHECKLIST) {
+    const evidence = EVIDENCE[item.id]
+    assert.ok(evidence, item.id)
+    assert.ok(evidence.sourceIds.every((id) => ids.has(id)), item.id)
+    assert.equal(evidence.level === 'none', evidence.sourceIds.length === 0, item.id)
+  }
 })
