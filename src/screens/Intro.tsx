@@ -2,9 +2,10 @@ interface Props {
   hasPlan: boolean
   onStart: () => void
   onOpenPlan: () => void
+  onOpenReservoir: () => void
 }
 
-export function Intro({ hasPlan, onStart, onOpenPlan }: Props) {
+export function Intro({ hasPlan, onStart, onOpenPlan, onOpenReservoir }: Props) {
   return (
     <section className="screen intro">
       <p className="eyebrow">우리집 재난 리허설</p>
@@ -22,6 +23,7 @@ export function Intro({ hasPlan, onStart, onOpenPlan }: Props) {
         {hasPlan && (
           <button className="secondary" onClick={onOpenPlan}>저장한 준비 목록 보기</button>
         )}
+        <button className="secondary" onClick={onOpenReservoir}>2025년 저수율과 절수 효과 보기</button>
       </div>
       <p className="notice">
         평상시 연습용 서비스입니다. 실제 재난 때는 시청과 재난문자의 공식 안내를 따르세요.

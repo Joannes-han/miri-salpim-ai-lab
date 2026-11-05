@@ -6,8 +6,9 @@ import { Setup } from './screens/Setup.tsx'
 import { SceneView } from './screens/SceneView.tsx'
 import { Result } from './screens/Result.tsx'
 import { Checklist } from './screens/Checklist.tsx'
+import { Reservoir } from './screens/Reservoir.tsx'
 
-type Screen = 'intro' | 'setup' | 'scene' | 'result' | 'checklist'
+type Screen = 'intro' | 'setup' | 'scene' | 'result' | 'checklist' | 'reservoir'
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('intro')
@@ -49,8 +50,10 @@ export default function App() {
           hasPlan={plan !== null}
           onStart={() => go('setup')}
           onOpenPlan={() => go('checklist')}
+          onOpenReservoir={() => go('reservoir')}
         />
       )}
+      {screen === 'reservoir' && <Reservoir onBack={() => go('intro')} />}
       {screen === 'setup' && <Setup onSubmit={start} onBack={() => go('intro')} />}
       {screen === 'scene' && household && (
         <SceneView

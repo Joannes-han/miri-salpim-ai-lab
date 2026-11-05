@@ -13,6 +13,8 @@
   --ok-soft: #faefd6;
   --miss: #a03d22;
   --miss-soft: #f9e4dc;
+  --chart-now: #007fa3;
+  --chart-usual: #a8742a;
   font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
   font-size: 18px;
   line-height: 1.6;
@@ -165,6 +167,27 @@ button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
   border: 2px solid var(--line);
   border-radius: 12px;
 }
+
+.chips.three { grid-template-columns: repeat(3, 1fr); }
+
+.chart { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.85rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key { width: 18px; height: 3px; border-radius: 2px; }
+.key.now { background: var(--chart-now); }
+.key.usual { background: var(--chart-usual); }
+.readout { font-size: 0.95rem; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .tick { font-size: 12px; fill: var(--muted); }
+.chart .limit { stroke: var(--miss); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.chart .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .series.now { stroke: var(--chart-now); }
+.chart .series.usual { stroke: var(--chart-usual); }
+.chart .cursor { stroke: var(--muted); stroke-width: 1; }
+.chart .dot { fill: var(--chart-now); stroke: var(--card); stroke-width: 2; }
+.chart table { width: 100%; border-collapse: collapse; }
+.chart th, .chart td { padding: 4px 0; text-align: left; border-bottom: 1px solid var(--line); }
 
 .print-only { display: none; }
 
