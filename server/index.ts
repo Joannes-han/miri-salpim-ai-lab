@@ -19,6 +19,8 @@ const dist = path.join(here, '..', 'dist')
 const portFlag = process.argv.indexOf('--port')
 const port = Number(portFlag >= 0 ? process.argv[portFlag + 1] : process.env.PORT) || 8787
 const allowAi = createLimiter(Number(process.env.AI_DAILY_LIMIT) || 300, 5)
+// 키가 없으면 유료 API를 부르지 않고 기본 설명만 씁니다.
+const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY)
 
 const app = express()
 app.use(express.json({ limit: '10kb' }))
@@ -30,7 +32,7 @@ app.post('/api/explain', async (req, res) => {
     res.status(400).json({ error: '입력값을 확인해 주세요.' })
     return
   }
-  res.json(await explain(household, choices, allowAi(req.ip ?? 'unknown')))
+  res.json(await explain(household, choices, aiEnabled && allowAi(req.ip ?? 'unknown')))
 })
 
 app.use(express.static(dist))

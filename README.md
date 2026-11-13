@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-`http://localhost:5173`에서 열립니다. AI 설명을 쓰려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 넣습니다. 키가 없으면 기본 설명으로 동작합니다.
+`http://localhost:5173`에서 열립니다. 기본 운영은 API 키 없이 검수된 기본 설명으로 하며 비용이 들지 않습니다. 가구별 AI 맞춤 설명은 선택 기능입니다. 켜려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 넣습니다. 이때부터 Claude API 사용 요금이 발생합니다.
 
 ```bash
 npm test
@@ -28,7 +28,7 @@ npm start
 | `shared/scenario.ts` | 시나리오, 준비 항목, 판정 로직, 기본 설명. 문구 수정은 이 파일에서 합니다. |
 | `shared/sources.ts` | 준비 항목별 근거 자료와 확인일 |
 | `shared/reservoir.ts`, `shared/reservoirData.ts` | 오봉저수지 저수율 자료와 절수 가정 계산 |
-| `server/explain.ts` | AI 맞춤 설명 생성과 응답 검증 |
+| `server/explain.ts` | AI 맞춤 설명 생성과 응답 검증 (선택 기능) |
 | `server/limits.ts` | AI 호출량 제한 |
 | `src/screens/` | 화면 |
 
