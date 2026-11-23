@@ -13,6 +13,9 @@ export function Intro({ hasPlan, onStart, onOpenPlan, onOpenReservoir }: Props) 
       <p className="lead">
         물이 끊기기 전에, 우리 집 준비를 5분만 연습해 보세요.
       </p>
+      <p className="lead small">
+        강릉 아파트에 사는 가구를 위한 가뭄 연습입니다.
+      </p>
       <ol className="steps">
         <li>우리 집 조건을 고릅니다</li>
         <li>가뭄 상황 6개에서 행동을 선택합니다</li>

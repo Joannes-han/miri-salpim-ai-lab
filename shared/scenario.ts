@@ -5,7 +5,7 @@
  * 넣지 않았습니다. 항목별 근거와 확인일은 sources.ts에 있습니다.
  */
 
-export const SCENARIO_VERSION = '2026-11-05-draft'
+export const SCENARIO_VERSION = '2026-11-23-draft'
 export const REVIEW_STATUS = 'draft' as const
 
 export type HouseholdSize = '1' | '2' | '3-4' | '5+'
@@ -55,7 +55,7 @@ export const CHECKLIST: ChecklistItem[] = [
     id: 'info-official',
     label: '공식 안내를 확인할 곳 정하기',
     why: '급수 시간과 장소는 바뀔 수 있어, 소문보다 공식 안내를 기준으로 움직여야 합니다.',
-    question: '시청 안내와 재난문자, 아파트라면 관리사무소 안내를 어디서 확인할지 정해 두었나요?',
+    question: '시청 안내와 재난문자, 관리사무소 안내를 어디서 확인할지 정해 두었나요?',
   },
   {
     id: 'info-share',
@@ -131,7 +131,7 @@ export const CHECKLIST: ChecklistItem[] = [
     id: 'neighbor',
     label: '이웃과 서로 살필 방법 정하기',
     why: '이웃끼리 소식을 나누면 안내를 놓친 사람을 줄일 수 있습니다.',
-    question: '서로 안부를 나눌 이웃이 있나요?',
+    question: '같은 동에서 서로 안부를 나눌 이웃이 있나요?',
   },
 ]
 
@@ -139,12 +139,12 @@ export const SCENES: Scene[] = [
   {
     id: 'notice',
     title: '제한급수 소식',
-    situation: '가뭄이 길어집니다. 곧 제한급수가 시작될 수 있다는 이야기가 들려옵니다.',
+    situation: '가뭄이 길어집니다. 우리 아파트에도 곧 제한급수가 시작될 수 있다는 이야기가 들려옵니다.',
     question: '먼저 무엇을 할까요?',
     options: [
       {
         id: 'official',
-        label: '시청 안내를 확인하고 가족에게 알린다',
+        label: '시청과 관리사무소 안내를 확인하고 가족에게 알린다',
         rating: 'good',
         feedback: '좋습니다. 공식 안내가 기준이 되고, 가족도 같은 내용을 알게 됩니다.',
         covers: ['info-official', 'info-share'],
@@ -168,7 +168,7 @@ export const SCENES: Scene[] = [
   {
     id: 'store',
     title: '물 준비',
-    situation: '제한급수가 결정되었습니다. 시작까지 시간이 조금 남았습니다.',
+    situation: '관리사무소에 제한급수 안내문이 붙었습니다. 시작까지 시간이 조금 남았습니다.',
     question: '물을 어떻게 준비할까요?',
     options: [
       {
