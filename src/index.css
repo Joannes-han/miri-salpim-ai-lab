@@ -7,6 +7,8 @@
   --water: #0b5f73;
   --water-dark: #084a5a;
   --water-soft: #dcedf0;
+  --water-bright: #0e7088;
+  --shadow: 0 1px 2px rgba(31, 42, 46, 0.06), 0 6px 16px rgba(31, 42, 46, 0.07);
   --good: #1f6b45;
   --good-soft: #e1f1e7;
   --ok: #8a5a00;
@@ -25,7 +27,7 @@
 
 * { box-sizing: border-box; }
 
-body { margin: 0; }
+body { margin: 0; min-height: 100dvh; background: linear-gradient(180deg, #dbeced 0, var(--paper) 360px) no-repeat, var(--paper); }
 
 .app {
   max-width: 560px;
@@ -36,24 +38,34 @@ body { margin: 0; }
 
 .screen { display: flex; flex-direction: column; gap: 14px; }
 
-h1 { margin: 0; font-size: 2.6rem; line-height: 1.2; color: var(--water-dark); }
+h1 { margin: 0; font-size: 2.8rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--water-dark); }
 h2 { margin: 4px 0; font-size: 1.5rem; line-height: 1.35; }
 h3 { margin: 14px 0 0; font-size: 1.1rem; }
 p { margin: 0; }
 
-.eyebrow { font-size: 0.9rem; font-weight: 700; color: var(--water); }
+.eyebrow { width: fit-content; padding: 2px 12px; font-size: 0.85rem; font-weight: 700; color: var(--water-dark); background: var(--card); border-radius: 999px; box-shadow: var(--shadow); }
 .lead { font-size: 1.2rem; }
 .lead.small { font-size: 1rem; color: var(--muted); }
 .hint { font-size: 0.9rem; color: var(--muted); }
 
-.intro { padding-top: 7vh; }
+.intro { padding-top: 6vh; }
+/* 물방울 표시: 그림 파일 없이 CSS로 그립니다. */
+.intro::before {
+  content: '';
+  width: 52px;
+  height: 52px;
+  margin: 0 0 6px 6px;
+  background: radial-gradient(circle at 50% 32%, #9fd3df 0 11%, transparent 12%), linear-gradient(200deg, var(--water-bright), var(--water-dark));
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+}
 
 .steps {
   margin: 8px 0;
   padding: 16px 16px 16px 40px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
 }
 .steps li + li { margin-top: 6px; }
 
@@ -69,18 +81,20 @@ button {
   font: inherit;
   min-height: 56px;
   padding: 12px 18px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 2px solid transparent;
   cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s;
 }
+button:active:not(:disabled) { transform: translateY(1px); }
 button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
   outline: 3px solid #e0a100;
   outline-offset: 2px;
 }
 
-.primary { width: 100%; font-weight: 700; color: #fff; background: var(--water); }
+.primary { width: 100%; font-weight: 700; color: #fff; background: linear-gradient(180deg, var(--water-bright), var(--water)); box-shadow: 0 4px 12px rgba(11, 95, 115, 0.28); }
 .primary:hover:not(:disabled) { background: var(--water-dark); }
-.primary:disabled { color: #f4f4f4; background: #a4aeb0; cursor: not-allowed; }
+.primary:disabled { color: #f4f4f4; background: #a4aeb0; box-shadow: none; cursor: not-allowed; }
 .secondary { font-weight: 700; color: var(--water-dark); background: var(--card); border-color: var(--water); }
 .text { color: var(--muted); background: transparent; text-decoration: underline; }
 
@@ -94,44 +108,59 @@ button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
   min-height: 56px;
   padding: 8px;
   background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
   cursor: pointer;
 }
 .chip input { position: absolute; opacity: 0; }
 .chip.selected { font-weight: 700; color: var(--water-dark); background: var(--water-soft); border-color: var(--water); }
 
-.progress { height: 8px; overflow: hidden; background: var(--line); border-radius: 4px; }
-.progress span { display: block; height: 100%; background: var(--water); transition: width 0.25s; }
+.progress { height: 10px; overflow: hidden; background: var(--line); border-radius: 999px; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, #4fb0c6, var(--water)); border-radius: 999px; transition: width 0.25s; }
 
 .situation {
-  padding: 14px 16px;
-  background: var(--card);
-  border-left: 5px solid var(--water);
-  border-radius: 4px 12px 12px 4px;
+  position: relative;
+  padding: 32px 18px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--water);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+/* 관리사무소 안내문처럼 보이게 합니다. */
+.situation::before {
+  content: '안내';
+  position: absolute;
+  top: 8px;
+  left: 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--water);
 }
 
 .options { display: flex; flex-direction: column; gap: 10px; }
-.option { color: var(--ink); text-align: left; background: var(--card); border-color: var(--line); }
+.option { color: var(--ink); text-align: left; background: var(--card); box-shadow: var(--shadow); }
 .option:hover:not(:disabled) { border-color: var(--water); }
 .option:disabled { color: var(--muted); cursor: default; }
 .option.selected, .option.selected:disabled { font-weight: 700; color: var(--water-dark); background: var(--water-soft); border-color: var(--water); }
 
-.feedback { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; }
-.feedback.good { background: var(--good-soft); }
+.feedback { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-left: 5px solid; border-radius: 6px 14px 14px 6px; }
+.feedback.good { background: var(--good-soft); border-color: var(--good); }
 .feedback.good strong { color: var(--good); }
-.feedback.ok { background: var(--ok-soft); }
+.feedback.ok { background: var(--ok-soft); border-color: var(--ok); }
 .feedback.ok strong { color: var(--ok); }
-.feedback.miss { background: var(--miss-soft); }
+.feedback.miss { background: var(--miss-soft); border-color: var(--miss); }
 .feedback.miss strong { color: var(--miss); }
 .feedback .note { font-size: 0.95rem; }
 .feedback .primary { margin-top: 6px; }
 
-.summary { padding: 16px; font-size: 1.05rem; background: var(--water-soft); border-radius: 12px; }
+.summary { padding: 16px 18px; font-size: 1.05rem; background: var(--water-soft); border-left: 5px solid var(--water); border-radius: 6px 14px 14px 6px; }
 
 .reasons, .questions, .plan { margin: 0; padding: 0; list-style: none; }
 .reasons { display: flex; flex-direction: column; gap: 10px; }
-.reasons li { padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.reasons li { padding: 14px 16px; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
 .questions li { padding: 8px 0 8px 26px; position: relative; }
 .questions li::before { content: 'Q'; position: absolute; left: 0; font-weight: 700; color: var(--water); }
 .source { font-size: 0.85rem; color: var(--muted); }
@@ -170,7 +199,7 @@ button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
 
 .chips.three { grid-template-columns: repeat(3, 1fr); }
 
-.chart { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.chart { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 12px; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
 .chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: crosshair; }
 .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.85rem; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -192,7 +221,9 @@ button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
 .print-only { display: none; }
 
 @media print {
-  :root { background: #fff; font-size: 14pt; }
+  :root, body { background: #fff; font-size: 14pt; }
+  * { box-shadow: none !important; }
+  .situation::before, .intro::before { display: none; }
   .no-print { display: none !important; }
   .print-only { display: block; margin-top: 18px; font-size: 10pt; }
   .app { max-width: none; padding: 0; }
@@ -200,5 +231,5 @@ button:focus-visible, input:focus-visible, .chip:has(input:focus-visible) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress span { transition: none; }
+  .progress span, button { transition: none; }
 }
