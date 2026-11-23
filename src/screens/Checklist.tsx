@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { SavedPlan } from '../plan.ts'
+import { planText, type SavedPlan } from '../plan.ts'
 
 interface Props {
   plan: SavedPlan
@@ -9,7 +9,25 @@ interface Props {
 
 export function Checklist({ plan, onChange, onHome }: Props) {
   const [draft, setDraft] = useState('')
+  const [shareNote, setShareNote] = useState('')
   const doneCount = plan.items.filter((i) => i.done).length
+
+  // 휴대폰에서는 공유 창을 열고, 공유 창이 없으면 글을 복사합니다.
+  const share = async () => {
+    const text = planText(plan)
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: '우리 집 준비 목록', text })
+        setShareNote('')
+        return
+      }
+      await navigator.clipboard.writeText(text)
+      setShareNote('준비 목록을 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.')
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
+      setShareNote('보내지 못했습니다. 인쇄하기를 이용해 주세요.')
+    }
+  }
 
   const toggle = (id: string) =>
     onChange({ ...plan, items: plan.items.map((i) => (i.id === id ? { ...i, done: !i.done } : i)) })
@@ -64,9 +82,11 @@ export function Checklist({ plan, onChange, onHome }: Props) {
       </form>
 
       <div className="actions no-print">
-        <button className="primary" onClick={() => window.print()}>인쇄하기</button>
+        <button className="primary" onClick={share}>가족에게 보내기</button>
+        <button className="secondary" onClick={() => window.print()}>인쇄하기</button>
         <button className="text" onClick={onHome}>처음으로</button>
       </div>
+      <p className="hint no-print" role="status">{shareNote}</p>
       <p className="print-only">미리 살핌 · 실제 재난 때는 공식 안내를 따르세요.</p>
     </section>
   )

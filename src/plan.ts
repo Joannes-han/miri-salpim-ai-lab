@@ -27,6 +27,18 @@ export function createList(h: Household, choices: Choices): SavedPlan {
   }
 }
 
+/** 가족에게 보낼 글입니다. 한 항목은 ✓, 남은 항목은 □로 표시합니다. */
+export function planText(plan: SavedPlan): string {
+  return [
+    '[미리 살핌] 우리 집 가뭄 준비 목록',
+    plan.householdLabel,
+    '',
+    ...plan.items.map((i) => `${i.done ? '✓' : '□'} ${i.label}`),
+    '',
+    '실제 재난 때는 시청과 재난문자의 공식 안내를 따르세요.',
+  ].join('\n')
+}
+
 // 준비 목록은 이 기기에만 저장되고 서버로 보내지 않습니다.
 export function savePlan(plan: SavedPlan) {
   try {
