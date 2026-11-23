@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# 주간보고용 캡처 (저장소에 넣지 않음)
+주간보고_첨부/
