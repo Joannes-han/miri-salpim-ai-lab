@@ -2,10 +2,9 @@ interface Props {
   hasPlan: boolean
   onStart: () => void
   onOpenPlan: () => void
-  onOpenReservoir: () => void
 }
 
-export function Intro({ hasPlan, onStart, onOpenPlan, onOpenReservoir }: Props) {
+export function Intro({ hasPlan, onStart, onOpenPlan }: Props) {
   return (
     <section className="screen intro">
       <p className="eyebrow">우리집 재난 리허설</p>
@@ -15,6 +14,9 @@ export function Intro({ hasPlan, onStart, onOpenPlan, onOpenReservoir }: Props) 
       </p>
       <p className="lead small">
         강릉 아파트에 사는 가구를 위한 가뭄 연습입니다.
+      </p>
+      <p className="hint">
+        2025년 9월 12일, 강릉 오봉저수지 저수율은 11.6%까지 내려갔습니다. (한국농어촌공사 자료)
       </p>
       <ol className="steps">
         <li>우리 집 조건을 고릅니다</li>
@@ -26,7 +28,6 @@ export function Intro({ hasPlan, onStart, onOpenPlan, onOpenReservoir }: Props) 
         {hasPlan && (
           <button className="secondary" onClick={onOpenPlan}>저장한 준비 목록 보기</button>
         )}
-        <button className="secondary" onClick={onOpenReservoir}>2025년 저수율과 절수 효과 보기</button>
       </div>
       <p className="notice">
         평상시 연습용 서비스입니다. 실제 재난 때는 시청과 재난문자의 공식 안내를 따르세요.

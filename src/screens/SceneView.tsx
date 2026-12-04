@@ -8,6 +8,8 @@ interface Props {
   selected?: string
   onSelect: (optionId: string) => void
   onNext: () => void
+  onBack: () => void
+  onQuit: () => void
 }
 
 const RATING_LABEL: Record<Rating, string> = {
@@ -16,7 +18,7 @@ const RATING_LABEL: Record<Rating, string> = {
   miss: '놓치기 쉬운 부분이에요',
 }
 
-export function SceneView({ scene, index, total, household, selected, onSelect, onNext }: Props) {
+export function SceneView({ scene, index, total, household, selected, onSelect, onNext, onBack, onQuit }: Props) {
   const chosen = scene.options.find((o) => o.id === selected)
   const notes = sceneNotes(scene, household)
 
@@ -42,7 +44,6 @@ export function SceneView({ scene, index, total, household, selected, onSelect, 
             key={o.id}
             className={o.id === selected ? 'option selected' : 'option'}
             aria-pressed={o.id === selected}
-            disabled={chosen !== undefined}
             onClick={() => onSelect(o.id)}
           >
             {o.label}
@@ -62,6 +63,11 @@ export function SceneView({ scene, index, total, household, selected, onSelect, 
           </button>
         </div>
       )}
+
+      <div className="scene-nav">
+        <button className="text" onClick={onBack}>{index > 0 ? '이전 상황' : '우리 집 조건 다시 고르기'}</button>
+        <button className="text" onClick={onQuit}>연습 그만하기</button>
+      </div>
     </section>
   )
 }

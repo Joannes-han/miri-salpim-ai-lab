@@ -61,6 +61,13 @@ export const SOURCES: Source[] = [
     url: 'https://www.khan.co.kr/article/202509021426001',
     checkedAt: CHECKED_AT,
   },
+  {
+    id: 'krc-obong',
+    org: '한국농어촌공사',
+    title: '오봉저수지 일별 저수율(공공데이터포털, 첫 화면의 2025년 최저 저수율)',
+    url: 'https://www.data.go.kr/data/15154129/fileData.do',
+    checkedAt: CHECKED_AT,
+  },
 ]
 
 export const EVIDENCE: Record<string, { level: EvidenceLevel; sourceIds: string[] }> = {
