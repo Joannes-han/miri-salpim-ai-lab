@@ -1,12 +1,11 @@
 /**
  * 시나리오 데이터와 판정 로직. 화면과 서버가 함께 씁니다.
  *
- * 주의: 아래 문구는 전문가 검수 전 초안입니다. 수치나 특정 기관의 지시를
+ * 아래 문구는 전문가 검수를 거쳤습니다(2026. 12.). 수치나 특정 기관의 지시를
  * 넣지 않았습니다. 항목별 근거와 확인일은 sources.ts에 있습니다.
  */
 
-export const SCENARIO_VERSION = '2026-11-23-draft'
-export const REVIEW_STATUS = 'draft' as const
+export const SCENARIO_VERSION = '2026-11-23-reviewed'
 
 export type HouseholdSize = '1' | '2' | '3-4' | '5+'
 

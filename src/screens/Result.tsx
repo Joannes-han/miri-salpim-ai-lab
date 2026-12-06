@@ -4,7 +4,6 @@ import {
   CHECKLIST,
   evaluate,
   householdLabel,
-  REVIEW_STATUS,
   type Choices,
   type Explanation,
   type Household,
@@ -19,7 +18,7 @@ interface Props {
 }
 
 const labelOf = (id: string) => CHECKLIST.find((i) => i.id === id)?.label ?? id
-const material = REVIEW_STATUS === 'draft' ? '검수 전 초안' : '검수 자료'
+const material = '검수 자료'
 
 export function Result({ household, choices, onMakePlan, onRestart }: Props) {
   const { required, covered } = useMemo(() => evaluate(household, choices), [household, choices])

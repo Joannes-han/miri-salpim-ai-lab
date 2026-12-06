@@ -31,7 +31,7 @@ export function Intro({ hasPlan, onStart, onOpenPlan }: Props) {
       </div>
       <p className="notice">
         평상시 연습용 서비스입니다. 실제 재난 때는 시청과 재난문자의 공식 안내를 따르세요.
-        이름과 주소는 묻지 않습니다. 내용은 전문가 검수 전 시험판입니다.
+        이름과 주소는 묻지 않습니다. 내용은 전문가 검수를 거쳤습니다.
       </p>
     </section>
   )
